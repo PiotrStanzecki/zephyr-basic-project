@@ -1,0 +1,31 @@
+#include <zephyr/dt-bindings/adc/adc.h>
+
+
+/ {
+    zephyr,user {
+        io-channels = <&adc1 1>;
+    };
+
+    aliases {
+        my-adc = &adc_channel_1;
+    };
+};
+
+
+
+
+&adc1 {
+    status ="okay";
+    st,adc-clock-source = "SYNC";
+    st,adc-prescaler = <1>;
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    adc_channel_1: channel@1 {
+        reg = <1>;
+        zephyr,gain = "ADC_GAIN_1";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+        zephyr,resolution = <12>;
+    };
+};
